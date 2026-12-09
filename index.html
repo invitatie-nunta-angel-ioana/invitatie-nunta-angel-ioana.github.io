@@ -369,6 +369,7 @@ input,select,textarea{width:100%;font:400 18px 'Jost',sans-serif;color:var(--ink
     <div><label for="msg">Un gând pentru miri</label><textarea id="msg" name="msg" rows="2"></textarea></div>
     <p id="err" class="small" role="alert" style="color:#9a3b2e;margin:0"></p>
     <button class="btn solid" type="submit" id="bmail">Trimite confirmarea</button>
+    <button class="btn" type="button" id="bwa" hidden>Trimite pe WhatsApp</button>
   </form>
   <div class="out" id="out" aria-live="polite"></div>
   <div class="rv phones"><div class="caps">Sau ne puteți suna</div><p>Angel – <a id="ph-a" href="#">[telefon]</a><br>Ioana – <a id="ph-i" href="#">[telefon]</a></p></div>
@@ -386,7 +387,7 @@ input,select,textarea{width:100%;font:400 18px 'Jost',sans-serif;color:var(--ink
 <script>
 {
 /* Completați: numere în format internațional fără + (ex. 40712345678) și data limită. */
-const CONFIG={angel:'40741244887',ioana:'40769644062',deadline:'',copiiSub:14 /* vârsta-limită pentru copii; de confirmat după contractul cu locația */,formHosts:[] /* adăugați aici un domeniu propriu, dacă va exista */};
+const CONFIG={angel:'40741244887',ioana:'40769644062',deadline:'',copiiSub:14 /* vârsta-limită pentru copii; de confirmat după contractul cu locația */,formHosts:[] /* adăugați aici un domeniu propriu, dacă va exista */,web3key:'415180e8-0c93-4e55-a5c9-b80aef82bfb1' /* cheia Web3Forms: confirmările vin pe e-mail (pe GitHub Pages) */};
 const WEDDING=Date.UTC(2027,4,16,9,30,0); /* 12:30 ora României */
 
 /* letters of the small caps lines appear one by one */
@@ -424,8 +425,10 @@ document.getElementById('dl').textContent=CONFIG.deadline?('până la data de '+
 const f=document.getElementById('f'),out=document.getElementById('out'),err=document.getElementById('err');
 try{const s=JSON.parse(localStorage.getItem('rsvp-ai3')||'{}');['nume','adulti','copii','alte','msg'].forEach(k=>{if(s[k])f.elements[k].value=s[k]})}catch(e){}
 const bmail=document.getElementById('bmail');
-const ONLINE=/\.netlify\.app$/.test(location.hostname)||(CONFIG.formHosts||[]).includes(location.hostname);
+const NETLIFY=/\.netlify\.app$/.test(location.hostname)||(CONFIG.formHosts||[]).includes(location.hostname);
+const ONLINE=NETLIFY||!!CONFIG.web3key;
 if(!ONLINE){bmail.textContent='Pregătește confirmarea';document.getElementById('howto').textContent='Completați câmpurile, apoi trimiteți confirmarea pe WhatsApp lui Angel sau Ioanei.'}
+else{const bwa=document.getElementById('bwa');bwa.hidden=false;document.getElementById('howto').textContent='Completați câmpurile și apăsați „Trimite confirmarea”. Dacă preferați, o puteți trimite și pe WhatsApp.';bwa.addEventListener('click',()=>{const v=read();if(v)showMsg(v,'Trimiteți-ne confirmarea pe WhatsApp:')})}
 (function(){const e=document.getElementById('copii-v');if(e)e.textContent=CONFIG.copiiSub?'(sub '+CONFIG.copiiSub+' ani)':''})();
 function tot(){return (+f.adulti.value)+(+f.copii.value)}
 function spec(){return ['vegetarian','vegan'].reduce((t,k)=>t+(+f.elements[k].value),0)}
@@ -457,8 +460,9 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!ONLINE){const v=read();if
   const v=read();if(!v||bmail.disabled)return;
   bmail.disabled=true;bmail.textContent='Se trimite…';
   const body=new URLSearchParams();body.set('form-name','rsvp');body.set('bot-field',f.elements['bot-field'].value);['nume','vin','adulti','copii','vegetarian','vegan','alte','msg'].forEach(k=>body.set(k,v[k]));body.set('rezumat',v.text);
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()})
-  .then(r=>{if(!r.ok)throw new Error(r.status);
+  const send=NETLIFY?fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(r=>{if(!r.ok)throw new Error(r.status)})
+    :fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CONFIG.web3key,subject:'Confirmare nuntă: '+v.nume+(v.vin==='da'?' (vine, '+(v.adulti+v.copii)+' pers.)':' (nu poate veni)'),from_name:'Invitație nuntă Angel & Ioana',botcheck:f.elements['bot-field'].value,nume:v.nume,vine:v.vin,adulti:v.adulti,copii:v.copii,vegetarian:v.vegetarian,vegan:v.vegan,alergii:v.alte,mesaj:v.msg,rezumat:v.text})}).then(r=>r.json()).then(j=>{if(!j.success)throw new Error(j.message||'eroare')});
+  send.then(()=>{
     bmail.textContent='Confirmare trimisă ✓';bmail.dataset.sent='1';
     const first=v.nume.split(/\s+/)[0];
     out.innerHTML='<div class="ok"><svg class="tick" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#55613f" stroke-width="1.5"/><path d="M15 25l6 6 12-13" fill="none" stroke="#55613f" stroke-width="2"/></svg><h3></h3><p class="okp"></p><p class="okdone">Nu mai trebuie să faceți nimic altceva.</p><div class="opt"><p>Vreți să ne scrieți și pe WhatsApp? <i>(opțional)</i></p><div class="optb"></div></div></div>';

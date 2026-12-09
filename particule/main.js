@@ -77,26 +77,40 @@
   });
   // părinții + numărătoarea: spațiile dintre ele mai strânse, ca să încapă împreună pe ecranul telefonului
   pages.forEach(function (g) { if (g.length > 1) { g[0].classList.add('nfx-pg-a'); g[g.length - 1].classList.add('nfx-pg-b'); } });
-  /* Pagina cu părinții + numărătoarea ocupă exact un ecran: spațiul rămas se împarte deasupra și dedesubt
-     (dedesubt cel puțin locul verighetelor / săgeții), ca să nu se vadă bucăți din paginile vecine.
-     Ecranul = 100svh (înălțimea cu barele browserului vizibile; nu se schimbă când barele se ascund). */
+  /* Pagina cu părinții + numărătoarea ocupă exact un ecran: părinții încep sus, nașii vin spre mijloc,
+     numărătoarea jos, iar sub ea rămâne locul verighetelor / săgeții. Spațiul liber se împarte între
+     blocuri, ca să nu se vadă bucăți din paginile vecine.
+     Ecranul = cea mai mică înălțime văzută până acum (cu barele browserului afișate), ca pagina să nu
+     se rearanjeze când barele se ascund la derulare. */
   var svhProbe = document.createElement('div');
   svhProbe.style.cssText = 'position:fixed;top:0;left:-9px;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
   document.body.appendChild(svhProbe);
-  function fitPages() {
-    var sv = svhProbe.offsetHeight || window.innerHeight;
+  var minVH = 1e9, fitW = 0;
+  // force: remăsoară și când ecranul nu s-a schimbat (fonturi încărcate, plic deschis)
+  function fitPages(force) {
+    if (window.innerWidth !== fitW) { fitW = window.innerWidth; minVH = 1e9; force = true; }   // rotire / alt ecran
+    var sv = Math.min(svhProbe.offsetHeight || 1e9, window.innerHeight);
+    if (sv < minVH - 1) { minVH = sv; force = true; }
+    if (force !== true) return;
+    sv = minVH;
     pages.forEach(function (g) {
       if (g.length < 2) return;
-      var a = g[0], b = g[g.length - 1];
-      a.style.paddingTop = b.style.paddingBottom = '';
+      var a = g[0], b = g[g.length - 1], kids = Array.prototype.slice.call(a.children);
+      var nasi = kids.filter(function (el) { return /naș/i.test(el.textContent); })[0];
+      a.style.paddingTop = b.style.paddingTop = b.style.paddingBottom = '';
+      if (nasi) nasi.style.marginTop = '';
       var first = a.firstElementChild, last = b.lastElementChild;
       if (!first || !last) return;
       var C = last.getBoundingClientRect().bottom - first.getBoundingClientRect().top;
-      var free = sv - C;
-      if (free < RESERVE - 24) return;                                  // ecran prea mic: rămâne cum e
-      // pe ecrane scunde sus rămân doar 8 px, iar pagina poate fi cu puțin mai înaltă decât ecranul
-      var bottom = Math.max(RESERVE + 8, Math.round(free * 0.55)), top = Math.max(8, free - bottom);
-      a.style.paddingTop = top + 'px'; b.style.paddingBottom = bottom + 'px';
+      var TOP = 22, BOTTOM = RESERVE + 8;
+      var free = sv - C - TOP - BOTTOM;
+      if (free < 0) { a.style.paddingTop = Math.max(8, TOP + free) + 'px'; b.style.paddingBottom = BOTTOM + 'px'; return; }
+      // spațiul liber: 45% între părinți și nași, 55% între nași și numărătoare
+      var g1 = Math.round(free * 0.45), g2 = free - g1;
+      a.style.paddingTop = TOP + 'px';
+      if (nasi) nasi.style.marginTop = (parseFloat(getComputedStyle(nasi).marginTop) || 0) + g1 + 'px'; else g2 += g1;
+      b.style.paddingTop = (parseFloat(getComputedStyle(b).paddingTop) || 0) + g2 + 'px';
+      b.style.paddingBottom = BOTTOM + 'px';
     });
   }
   var LAST = pages.length - 1, current = 0, dirty = true, calcT = 0, docH = 0;
@@ -382,10 +396,10 @@
     }, 200);
   }
 
-  fitPages();
-  window.addEventListener('load', fitPages);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPages);
-  new MutationObserver(function () { setTimeout(fitPages, 50); }).observe(page, { attributes: true, attributeFilter: ['class'] });
+  fitPages(true);
+  window.addEventListener('load', function () { fitPages(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPages(true); });
+  new MutationObserver(function () { setTimeout(function () { fitPages(true); }, 50); }).observe(page, { attributes: true, attributeFilter: ['class'] });
   engine.resize();
   sync();
   if (reduce.matches) scheduleStatic();

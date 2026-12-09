@@ -28,3 +28,5 @@
 #page>section.nfx-pg-b{padding-top:14px;padding-bottom:40px}
 .nfx-pg-a .fam[style]{margin-bottom:12px!important}
 .nfx-pg-b .frame{padding-top:20px;padding-bottom:16px}
+/* „Drumul nostru”: textul și desenul mai sus, jos rămâne loc pentru verighete și săgeată */
+#story .sticky{padding-bottom:150px}
