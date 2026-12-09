@@ -30,3 +30,6 @@
 .nfx-pg-b .frame{padding-top:20px;padding-bottom:16px}
 /* „Drumul nostru”: textul și desenul mai sus, jos rămâne loc pentru verighete și săgeată */
 #story .sticky{padding-bottom:150px}
+/* ultima pagină cât un ecran: macii stau jos, verighetele în spațiul liber de deasupra lor */
+#page>section.end.nfx-end{display:flex;flex-direction:column;box-sizing:border-box}
+#page>section.end.nfx-end>.field{margin-top:auto}

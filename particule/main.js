@@ -93,6 +93,13 @@
     if (sv < minVH - 1) { minVH = sv; force = true; }
     if (force !== true) return;
     sv = minVH;
+    // ultima pagină: exact un ecran (textul sus, macii jos), ca să nu se mai vadă pagina de dinainte
+    var endS = sections[sections.length - 1];
+    if (endS.querySelector('.field')) {
+      endS.classList.add('nfx-end');
+      endS.style.minHeight = sv + 'px';
+      endS.style.paddingTop = Math.max(48, Math.round(sv * 0.11)) + 'px';
+    }
     pages.forEach(function (g) {
       if (g.length < 2) return;
       var a = g[0], b = g[g.length - 1], kids = Array.prototype.slice.call(a.children);
