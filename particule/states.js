@@ -13,13 +13,13 @@
 (function (NP) {
   'use strict';
 
-  var HOLD = 3000;          // cât stau verighetele întregi înainte să se desfacă
+  var HOLD = 1500;          // cât stau verighetele întregi înainte să se desfacă
   var SPARKLE_EVERY = 5000; // sclipirea de pe ultima pagină
 
   var S = {
     INITIAL: 'INITIAL',                       // plicul încă nu s-a deschis
     RINGS_FORMING: 'RINGS_FORMING',           // praful se adună în verighete
-    RINGS_IDLE: 'RINGS_IDLE',                 // verighete întregi, 5 s
+    RINGS_IDLE: 'RINGS_IDLE',                 // verighete întregi, HOLD
     RINGS_DISSOLVING: 'RINGS_DISSOLVING',     // se desfac în particule
     PARTICLE_FLOW: 'PARTICLE_FLOW',           // particulele cad și se sting
     ARROW_FORMING: 'ARROW_FORMING',
