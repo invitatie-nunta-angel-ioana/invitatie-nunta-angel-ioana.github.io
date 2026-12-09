@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulare verighete</title>
+<meta name="claude:search" content="Simulare pentru animația cu verighete aurii a unei invitații de nuntă. Un telefon arată invitația care se deschide și se derulează singură, cu verighetele care se dizolvă în praf auriu și o săgeată de derulare. Lângă el, un prim-plan al verighetelor și un reglaj de mărime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: liniștit, ca invitația: puține culori, mult aer.
+   IDEA: masa unui bijutier: telefonul cu invitația vie, alături verighetele pe catifea, la lupă.
+   PICTURE: telefonul care rulează singur + prim-planul mare al verighetelor.
+   COLOUR and TYPE: hârtie #f3eae0, cerneală taupe, olive #3f4a2f, aur; Cinzel titluri, Cormorant, Jost.
+   LAYOUT: telefon stânga, lupa și reglajul dreapta; pe telefon totul pe o coloană. */
+:root{color-scheme:light dark;--bg:light-dark(#efe5d8,#1d1a16);--card:light-dark(#f7f0e7,#26221c);--ink:light-dark(#4e463e,#ece2d4);--soft:light-dark(#857a6d,#b3a796);--line:light-dark(#dccfbe,#3b342b);--olive:light-dark(#3f4a2f,#a9b58a);--gold:#b8873a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 'Jost',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 40px}
+h1{font:400 clamp(26px,4vw,38px)/1.1 'Cinzel',Georgia,serif;letter-spacing:.06em;margin:0 0 6px;text-wrap:balance}
+.lead{margin:0 0 26px;color:var(--soft);max-width:62ch}
+.grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+/* Ecranul are exact dimensiunile unui telefon real (390 × 844 px CSS, ca un iPhone 12–15).
+   Invitația din el se așază identic cu cea de pe telefon; doar întreaga ramă se micșorează proporțional
+   (transform: scale) când nu încape pe ecranul de aici. */
+.fit{position:relative;width:calc(414px * var(--k,1));height:calc(868px * var(--k,1))}
+.phone{position:absolute;left:0;top:0;width:414px;height:868px;transform:scale(var(--k,1));transform-origin:0 0;border-radius:52px;padding:12px;background:#1f1c18;box-shadow:0 1px 0 #3a352e inset,0 24px 50px -24px rgba(40,28,12,.55)}
+.screen{position:relative;width:390px;height:844px;border-radius:42px;overflow:hidden;background:#f3eae0}
+.screen iframe{display:block;width:390px;height:844px;border:0}
+.dev{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--soft)}
+.dev select{font:400 15px 'Jost',sans-serif;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+a.full{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.under{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+button{font:400 15px 'Jost',sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--olive);border-color:var(--olive);color:light-dark(#f3eae0,#1d1a16)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.side{display:grid;gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,26px)}
+.panel h2{font:500 22px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 4px}
+.panel p{margin:0;color:var(--soft);font-size:15px}
+.loupe{position:relative;height:clamp(240px,34vw,360px);margin-top:14px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#fbf5ec,#efe3d2 70%,#e6d6c1)}
+.loupe canvas{position:absolute;inset:0;width:100%;height:100%}
+.real{display:flex;align-items:center;gap:16px;margin-top:14px;padding:12px 14px;border-radius:12px;background:#f3eae0;color:#5e554c}
+.real canvas{flex:none;width:120px;height:70px}
+.real span{font-size:14px;line-height:1.4}
+.size{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;margin-top:16px}
+.size label{font-weight:400}
+.size output{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+input[type=range]{grid-column:1/-1;width:100%;height:44px;accent-color:var(--olive)}
+.steps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px}
+.steps b{font:500 17px 'Cormorant Garamond',serif;color:var(--gold);text-align:center}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fit{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Verighetele în invitație</h1>
+  <p class="lead">Telefonul de mai jos are mărimea reală a unui ecran și rulează invitația adevărată. Atingeți sigiliul ca să deschideți plicul (așa pornește și muzica); apoi la fiecare pagină săgeata e apăsată automat, ca de un invitat. Urmăriți partea de jos a ecranului. Pe telefon, „Pe tot ecranul” arată invitația exact ca originalul.</p>
+
+  <div class="grid">
+    <div>
+      <div class="fit" id="fit"><div class="phone"><div class="screen" id="screen"><iframe id="inv" title="Invitația, simulare pe telefon" allow="autoplay"></iframe></div></div></div>
+      <div class="dev"><label for="model">Telefon</label>
+        <select id="model">
+          <option value="390x844">iPhone 12–15 (390 × 844)</option>
+          <option value="375x667">iPhone SE (375 × 667)</option>
+          <option value="430x932">iPhone Pro Max (430 × 932)</option>
+          <option value="412x915">Android (412 × 915)</option>
+        </select>
+        <span id="scale"></span>
+      </div>
+      <div class="under">
+        <button class="main" id="replay" type="button">Reia simularea</button>
+        <button id="manual" type="button" aria-pressed="false">Derulez eu</button>
+        <a class="full" id="full" target="_blank" rel="noopener">Pe tot ecranul</a>
+      </div>
+    </div>
+
+    <div class="side">
+      <section class="panel">
+        <h2>Verighetele de aproape</h2>
+        <p>Aceeași pereche, mărită ca să se vadă detaliile: amândouă au aceeași mărime, aur lustruit, cu interiorul vizibil.</p>
+        <div class="loupe"><canvas id="big" aria-label="Prim-plan cu cele două verighete aurii"></canvas></div>
+        <div class="real"><canvas id="small" aria-hidden="true"></canvas><span>Așa de mari apar pe ecranul telefonului, în partea de jos a invitației.</span></div>
+        <div class="size">
+          <label for="sz">Mărimea verighetelor</label>
+          <output id="szo" for="sz"></output>
+          <input id="sz" type="range" min="10" max="30" step="1" value="24">
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Ce se întâmplă în simulare</h2>
+        <ol class="steps">
+          <li><b>1</b><span>După deschiderea plicului, praful auriu se adună jos și devine cele două verighete.</span></li>
+          <li><b>2</b><span>După 3 secunde, fără nicio atingere, verighetele se desfac în particule care cad și dispar.</span></li>
+          <li><b>3</b><span>Apare o săgeată care pulsează discret. O atingere pe ea duce mai departe, lin: pe paginile lungi („Drumul nostru”, pergamentul verde) pas cu pas, apoi la pagina următoare. Părinții, nașii și numărătoarea sunt o singură pagină.</span></li>
+          <li><b>4</b><span>Pe pagina următoare verighetele se formează din nou, și tot așa.</span></li>
+          <li><b>5</b><span>Pe ultima pagină verighetele, mai mari, rămân deasupra macilor, cu o sclipire fină de diamant la fiecare 5 secunde.</span></li>
+        </ol>
+        <p class="note">Mărimea aleasă de dumneavoastră (24) e acum cea implicită. Reglajul rămâne doar pentru comparație.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+// În repo, pagina stă în particule/; în simularea publicată, invitația e copiată lângă ea.
+window.NP_BASE = /\/particule\//.test(location.pathname) ? '../' : '';
+document.write('<script src="' + NP_BASE + 'particule/shapes.js"><\/script>');
+</script>
+<script>
+{
+  const BASE = window.NP_BASE, INV = BASE ? '../index.html' : 'invitatie.html';
+  const inv = document.getElementById('inv'), sz = document.getElementById('sz'), szo = document.getElementById('szo');
+  const manual = document.getElementById('manual'), big = document.getElementById('big'), small = document.getElementById('small');
+  let size = 24, own = false, t = 0;
+  try { const v = +localStorage.getItem('sim-inel2'); if (v >= 10 && v <= 30) size = v; } catch (e) {}
+  sz.value = size;
+
+  const fit = document.getElementById('fit'), screen = document.getElementById('screen'), model = document.getElementById('model');
+  let dw = 390, dh = 844;
+  function fitPhone() {
+    const pw = dw + 24, ph = dh + 24;
+    fit.parentElement.style.setProperty('--pw', pw);
+    document.querySelector('.phone').style.width = pw + 'px'; document.querySelector('.phone').style.height = ph + 'px';
+    screen.style.width = inv.style.width = dw + 'px'; screen.style.height = inv.style.height = dh + 'px';
+    const availW = Math.min(fit.parentElement.parentElement.clientWidth, window.innerWidth - 32);
+    const availH = window.innerHeight - 140;
+    const k = Math.min(1, availW / pw, availH / ph);
+    fit.style.setProperty('--k', k);
+    fit.style.width = pw * k + 'px'; fit.style.height = ph * k + 'px';
+    document.getElementById('scale').textContent = k < 0.999 ? 'afișat la ' + Math.round(k * 100) + '% ca să încapă' : 'mărime reală';
+  }
+  model.addEventListener('change', () => { [dw, dh] = model.value.split('x').map(Number); fitPhone(); load(); });
+  window.addEventListener('resize', fitPhone);
+  // Pe telefon bara de derulare nu ocupă loc; aici, pe calculator, ar îngusta invitația cu ~15 px.
+  // O ascundem doar în simulare, ca invitația să aibă exact lățimea ecranului de telefon.
+  inv.addEventListener('load', () => {
+    try {
+      const st = inv.contentDocument.createElement('style');
+      st.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{display:none}';
+      inv.contentDocument.head.appendChild(st);
+    } catch (e) {}
+  });
+  function load() {
+    const q = '?inel=' + size + (own ? '' : '&demo=1');
+    inv.src = INV + q;
+    document.getElementById('full').href = INV + q;
+  }
+  function draw(cv, s, fill) {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(1, Math.round(r.width * dpr)), H = Math.max(1, Math.round(r.height * dpr));
+    cv.width = W; cv.height = H;
+    // k = pixeli de canvas pe pixel CSS al verighetei; la lupă perechea umple ~60% din înălțime
+    const k = fill ? (H * fill) / (2.4 * s) : dpr;
+    const m = Math.max(58, 30 + s * 1.6);
+    window.NP.config = { ringSize: s };
+    const g = window.NP.shapes.layout(W, H * 0.52 + m * k, k);
+    window.NP.shapes.drawRings(cv.getContext('2d'), g);
+    window.NP.config = {};
+  }
+  function render() {
+    szo.textContent = 'pereche ≈ ' + Math.round(size * 2.7) + ' px lățime';
+    draw(big, size, 0.62);
+    draw(small, size, 0);
+  }
+  sz.addEventListener('input', () => {
+    size = +sz.value; render();
+    try { localStorage.setItem('sim-inel2', size); } catch (e) {}
+    clearTimeout(t); t = setTimeout(load, 500);
+  });
+  document.getElementById('replay').addEventListener('click', load);
+  manual.addEventListener('click', () => {
+    own = !own; manual.setAttribute('aria-pressed', own); manual.textContent = own ? 'Derulare automată' : 'Derulez eu'; load();
+  });
+  const ro = new ResizeObserver(render); ro.observe(big);
+  window.addEventListener('load', () => { fitPhone(); render(); load(); });
+}
+</script>
+</body>
+</html>

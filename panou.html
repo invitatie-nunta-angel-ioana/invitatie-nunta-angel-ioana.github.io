@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Confirmări · Angel & Ioana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eae0;--card:#fbf6ef;--ink:#3f3830;--soft:#7d7266;--line:#ddd1c1;--olive:#3f4a2f;--olive2:#6f7a55;--track:#e6dccd;--warn:#9a3b2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 'Jost',sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+.caps{font:400 12px 'Cinzel',serif;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+h1{font:500 clamp(28px,6vw,40px)/1.1 'Cormorant Garamond',serif;margin:4px 0 6px}
+h2{font:500 24px 'Cormorant Garamond',serif;margin:0 0 12px}
+.sub{color:var(--soft);margin:0 0 22px;font-size:15px}
+.drop{display:block;border:1.5px dashed #bfb09c;background:var(--card);padding:26px 18px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--olive);background:#f1ecdf}
+.drop b{font:500 20px 'Cormorant Garamond',serif;display:block;margin-bottom:4px}
+.drop p{margin:4px 0 0;color:var(--soft);font-size:14.5px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 6px;font-size:14.5px;color:var(--soft)}
+.bar input[type=number]{width:70px;font:500 16px 'Jost';padding:6px 8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.bar button,.chips button{font:400 12px 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;border:1px solid #bfb2a1;background:transparent;color:var(--ink);cursor:pointer}
+.bar button.dang{color:var(--warn);border-color:#d9b5ad}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.tile{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.tile .v{font:600 34px/1.1 'Cormorant Garamond',serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.tile .l{font-size:14px;color:var(--soft)}
+.hero{grid-column:1/-1}
+.hero .v{font-size:52px}.hero .v small{font-size:24px;color:var(--soft);font-weight:500}
+.prog{height:12px;background:var(--track);margin:10px 0 6px;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--olive);border-radius:0 4px 4px 0}
+.card{background:var(--card);border:1px solid var(--line);padding:18px 16px;margin:14px 0}
+.hb{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;margin:8px 0;font-size:15px;position:relative}
+.hb .t{height:18px;background:var(--track)}
+.hb .t i{display:block;height:100%;background:var(--olive2);border-radius:0 4px 4px 0;min-width:2px}
+.hb .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.hb:hover .t i{background:var(--olive)}
+.tip{position:fixed;pointer-events:none;background:#2f2a24;color:#f6efe2;font-size:13px;padding:6px 9px;display:none;z-index:9;max-width:240px}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.warn{color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chips button[aria-pressed=true]{background:var(--olive);color:#f3ead8;border-color:var(--olive)}
+.chips input{flex:1;min-width:160px;font:400 15px 'Jost';padding:8px 10px;border:1px solid var(--line);background:#fff8}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+th{font:400 11.5px 'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+th.num,td.num{text-align:right}
+td{padding:8px 6px;border-bottom:1px solid #ebe2d5;vertical-align:top}
+td.num{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border:1px solid}
+.tag.da{color:#3f4a2f;border-color:#a9b08f}.tag.nu{color:#8a5245;border-color:#d9b5ad}
+.dup{font-size:12px;color:var(--warn);display:block}
+.msgs blockquote{margin:0 0 12px;padding:8px 0 8px 14px;border-left:2px solid #c9bda9;font:italic 400 19px/1.4 'Cormorant Garamond',serif}
+.msgs cite{display:block;font:normal 400 13.5px 'Jost';color:var(--soft);margin-top:2px}
+.empty{color:var(--soft);font-style:italic}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="caps">Nunta Angel &amp; Ioana · 16 mai 2027</div>
+  <h1>Confirmări de prezență</h1>
+  <p class="sub">În Netlify: Forms → Download CSV. Apoi trageți fișierul aici. Datele rămân doar în acest browser și nu se trimit nicăieri.</p>
+
+  <label class="drop" id="drop"><input type="file" id="file" accept=".csv,text/csv" hidden>
+    <b>Trageți aici fișierul CSV</b><p>sau apăsați ca să-l alegeți din calculator / telefon</p></label>
+
+  <div class="bar" id="ctl" hidden>
+    <span id="src"></span>
+    <label>Invitați așteptați: <input type="number" id="target" min="1" max="999" value="90"></label>
+    <button type="button" id="clear" class="dang">Șterge datele din browser</button>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="grid">
+      <div class="tile hero"><div class="l">Persoane confirmate</div>
+        <div class="v"><span id="k-pers">0</span> <small>din ~<span id="k-target">90</span></small></div>
+        <div class="prog" role="img" id="prog-l"><i id="prog"></i></div>
+        <div class="note" id="k-rest"></div></div>
+      <div class="tile"><div class="v" id="k-ad">0</div><div class="l">adulți</div></div>
+      <div class="tile"><div class="v" id="k-co">0</div><div class="l">copii</div></div>
+      <div class="tile"><div class="v" id="k-da">0</div><div class="l">familii care vin</div></div>
+      <div class="tile"><div class="v" id="k-nu">0</div><div class="l">au refuzat</div></div>
+    </div>
+
+    <div class="card"><h2>Meniuri</h2><div id="menus"></div><p class="note">Standard = persoanele confirmate fără meniu special.</p></div>
+
+    <div class="card"><h2>Toate răspunsurile</h2>
+      <div class="chips" role="group" aria-label="Filtru">
+        <button type="button" data-f="all" aria-pressed="true">Toți</button><button type="button" data-f="da" aria-pressed="false">Vin</button><button type="button" data-f="nu" aria-pressed="false">Nu vin</button><button type="button" data-f="sp" aria-pressed="false">Meniu special / alergii</button>
+        <input type="search" id="q" placeholder="Caută un nume…" aria-label="Caută un nume">
+      </div>
+      <p class="note warn" id="dupnote" hidden></p>
+      <div class="tw"><table><thead><tr>
+        <th data-s="nume">Nume</th><th data-s="vin">Răspuns</th><th class="num" data-s="adulti">Adulți</th><th class="num" data-s="copii">Copii</th><th class="num" data-s="vegetarian">Veget.</th><th class="num" data-s="vegan">Vegan/post</th><th data-s="alte">Alergii / mențiuni</th><th data-s="t">Primit</th>
+      </tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="note" id="count"></p>
+    </div>
+
+    <div class="card msgs"><h2>Gânduri pentru miri</h2><div id="msgs"></div></div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const KEY='panou-csv',TKEY='panou-target';
+let ALL=[],RAW=[],filt='all',sortK='t',sortD=-1;
+
+function parseCSV(t){t=t.replace(/^﻿/,'');const sep=(t.split('\n')[0].split(';').length>t.split('\n')[0].split(',').length)?';':',';
+  const R=[];let row=[],c='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;else if(ch===sep){row.push(c);c=''}
+    else if(ch==='\n'){row.push(c);R.push(row);row=[];c=''}else if(ch!=='\r')c+=ch}
+  if(c!==''||row.length){row.push(c);R.push(row)}
+  const H=(R.shift()||[]).map(h=>h.trim().toLowerCase());
+  return R.filter(r=>r.some(x=>x.trim()!=='')).map(r=>{const o={};H.forEach((h,i)=>o[h]=(r[i]||'').trim());return o})}
+
+const num=x=>{const n=parseInt(x,10);return isNaN(n)?0:Math.max(0,n)};
+function pick(o,keys){for(const k of keys){if(o[k]!==undefined&&o[k]!=='')return o[k]}return ''}
+function norm(o){
+  const nume=pick(o,['nume','name']);const vinRaw=pick(o,['vin']).toLowerCase();
+  const vin=vinRaw.startsWith('n')?'nu':'da';
+  let adulti=num(pick(o,['adulti'])),copii=num(pick(o,['copii']));
+  let veg=num(pick(o,['vegetarian'])),vegan=num(pick(o,['vegan']))+num(pick(o,['post']));
+  let alte=pick(o,['alte']);
+  if(o.adulti===undefined&&o.pers!==undefined){adulti=num(o.pers);const m=(o.meniu||'').toLowerCase();
+    if(/vegan|post/.test(m))vegan=1;else if(/veget/.test(m))veg=1;if(o.meniu)alte=[alte,'meniu: '+o.meniu].filter(Boolean).join('; ')}
+  if(vin==='nu'){adulti=copii=veg=vegan=0}
+  const tRaw=pick(o,['created_at','date','data','submitted_at']);const t=tRaw?new Date(tRaw):null;
+  return {nume,vin,adulti,copii,vegetarian:veg,vegan,alte,msg:pick(o,['msg','mesaj','message']),t:(t&&!isNaN(t))?t:null,key:nume.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim()}}
+
+function load(text,label){
+  const rows=parseCSV(text).map(norm).filter(r=>r.nume);
+  if(!rows.length){alert('Fișierul nu pare să fie exportul de confirmări din Netlify (nu am găsit coloana „nume”).');return}
+  // dubluri: păstrăm cel mai recent răspuns pentru același nume
+  const by=new Map();rows.forEach(r=>{const p=by.get(r.key);if(!p||((r.t||0)>(p.t||0)))by.set(r.key,r)});
+  RAW=rows;const dups=rows.length-by.size;ALL=[...by.values()];ALL.forEach(r=>r.dup=rows.filter(x=>x.key===r.key).length>1);
+  $('dupnote').hidden=!dups;$('dupnote').textContent=dups?(dups===1?'Un nume a răspuns de două ori: se numără doar ultimul răspuns (marcat mai jos).':dups+' răspunsuri duble: pentru fiecare nume se numără doar ultimul răspuns (marcate mai jos).'):'';
+  $('src').textContent=label;$('ctl').hidden=false;$('dash').hidden=false;
+  try{localStorage.setItem(KEY,JSON.stringify({text,label}))}catch(e){}
+  render()}
+
+function render(){
+  const T=Math.max(1,num($('target').value)||90);$('k-target').textContent=T;
+  const da=ALL.filter(r=>r.vin==='da'),nu=ALL.filter(r=>r.vin==='nu');
+  const s=k=>da.reduce((t,r)=>t+r[k],0);
+  const ad=s('adulti'),co=s('copii'),P=ad+co,veg=s('vegetarian'),vg=s('vegan'),std=Math.max(0,P-veg-vg);
+  $('k-pers').textContent=P;$('k-ad').textContent=ad;$('k-co').textContent=co;$('k-da').textContent=da.length;$('k-nu').textContent=nu.length;
+  const pct=Math.min(100,P/T*100);$('prog').style.width=pct+'%';$('prog-l').setAttribute('aria-label',P+' din '+T+' persoane confirmate');
+  $('k-rest').textContent=P>=T?'Ați ajuns la numărul estimat de invitați.':'Mai sunt de așteptat aproximativ '+(T-P)+' persoane ('+Math.round(pct)+'% confirmați).';
+  const M=[['Standard',std],['Vegetarian',veg],['Vegan / post',vg]],mx=Math.max(1,...M.map(m=>m[1]));
+  const box=$('menus');box.innerHTML='';
+  M.forEach(([n,v])=>{const d=document.createElement('div');d.className='hb';d.dataset.tip=n+': '+v+' '+(v===1?'meniu':'meniuri')+(P?' ('+Math.round(v/P*100)+'% din persoane)':'');
+    const a=document.createElement('span');a.textContent=n;const t=document.createElement('div');t.className='t';const i=document.createElement('i');i.style.width=(v/mx*100)+'%';t.appendChild(i);
+    const b=document.createElement('span');b.className='n';b.textContent=v;d.append(a,t,b);box.appendChild(d)});
+  table();
+  const ms=$('msgs');ms.innerHTML='';const seen=new Set(),W=RAW.filter(r=>r.msg&&!seen.has(r.key+'|'+r.msg)&&seen.add(r.key+'|'+r.msg));
+  if(!W.length){ms.innerHTML='<p class="empty">Încă niciun mesaj.</p>'}
+  W.sort((a,b)=>(b.t||0)-(a.t||0)).forEach(r=>{const q=document.createElement('blockquote');q.textContent=r.msg;const c=document.createElement('cite');c.textContent='— '+r.nume;q.appendChild(c);ms.appendChild(q)})}
+
+function fmt(t){return t?t.toLocaleDateString('ro-RO',{day:'numeric',month:'short'})+' '+t.toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'}):'—'}
+function table(){
+  const q=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  let L=ALL.filter(r=>filt==='all'||(filt==='sp'?(r.vegetarian+r.vegan)>0||!!r.alte:r.vin===filt)).filter(r=>!q||r.key.includes(q));
+  L.sort((a,b)=>{let x=a[sortK],y=b[sortK];if(sortK==='t'){x=x?+x:0;y=y?+y:0}if(typeof x==='string')return x.localeCompare(y,'ro')*sortD;return (x-y)*sortD});
+  const tb=$('rows');tb.innerHTML='';
+  L.forEach(r=>{const tr=document.createElement('tr');
+    const cells=[r.nume,null,r.adulti,r.copii,r.vegetarian,r.vegan,r.alte,fmt(r.t)];
+    cells.forEach((v,i)=>{const td=document.createElement('td');
+      if(i===1){const s=document.createElement('span');s.className='tag '+r.vin;s.textContent=r.vin==='da'?'Vine':'Nu vine';td.appendChild(s)}
+      else{td.textContent=(i>=2&&i<=5&&r.vin==='nu')?'–':v;if(i>=2&&i<=5)td.className='num'}
+      if(i===0&&r.dup){const d=document.createElement('span');d.className='dup';d.textContent='a răspuns de mai multe ori';td.appendChild(d)}
+      tr.appendChild(td)});tb.appendChild(tr)});
+  $('count').textContent=L.length+(L.length===1?' răspuns':' răspunsuri')+' afișate din '+ALL.length+'.'}
+
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));table()}));
+$('q').addEventListener('input',table);
+document.querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.s;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=(k==='nume'||k==='alte'||k==='vin')?1:-1}table()}));
+$('target').addEventListener('input',()=>{try{localStorage.setItem(TKEY,$('target').value)}catch(e){}if(ALL.length)render()});
+$('clear').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}ALL=[];$('dash').hidden=true;$('ctl').hidden=true;$('file').value=''});
+function readFile(f){if(!f)return;const r=new FileReader();r.onload=()=>load(r.result,'Fișier: '+f.name+' · încărcat '+fmt(new Date()));r.readAsText(f,'utf-8')}
+$('file').addEventListener('change',e=>readFile(e.target.files[0]));
+const dr=$('drop');['dragenter','dragover'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.remove('over')}));
+dr.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
+const tip=$('tip');document.addEventListener('mousemove',e=>{const h=e.target.closest&&e.target.closest('.hb');if(!h){tip.style.display='none';return}tip.textContent=h.dataset.tip;tip.style.display='block';
+  const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'});
+try{const t=localStorage.getItem(TKEY);if(t)$('target').value=t;const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)load(s.text,s.label)}catch(e){}
+})();
+</script>
+</body>
+</html>
