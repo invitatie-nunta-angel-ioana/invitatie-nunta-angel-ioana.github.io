@@ -5,7 +5,7 @@
      Săgeata parcurge pagina pas cu pas dacă e mai lungă decât ecranul („Drumul nostru”: câțiva pași
      ai mirilor; pergamentul verde: bucată cu bucată) și abia apoi trece la pagina următoare.
      Pe ultima pagină verighetele, mai mari, stau deasupra macilor, cu o sclipire fină la fiecare 5 s.
-   - Adaugă (fără să schimbe textele invitației): un îndemn animat și o notă pe „Drumul nostru”,
+   - Adaugă (fără să schimbe textele invitației): un îndemn cu un fir auriu și o notă pe „Drumul nostru”,
      un contur auriu care sclipește pe butonul „Indicații” și un mesaj despre Google Maps.
    - Pornește abia după ce se deschide plicul (clasa „opened” pe #page).
    - Versiunea nouă: dacă particule/versiune.txt are alt număr decât ?v= din index.html, pagina se
@@ -327,27 +327,35 @@
   }
 
   /* ---------- adăugiri pe pagini (elemente noi; textele invitației rămân neatinse) ---------- */
-  // „Drumul nostru”: un îndemn animat (mirii pornesc când derulezi) și o notă despre pergamentul verde
+  // „Drumul nostru”: un rând de îndemn, un fir auriu care se umple în ritmul mirilor și o notă scurtă
   var story = document.getElementById('story'), storyHint = null;
   var sticky = story && story.querySelector('.sticky');
   if (sticky) {
     storyHint = document.createElement('div');
     storyHint.className = 'nfx-hint';
-    storyHint.innerHTML = '<span class="nfx-scroll" aria-hidden="true"><i></i></span>' +
-      '<span>Derulați ușor: mirii pornesc la drum</span>';
+    storyHint.innerHTML = '<span>Urmați-ne pe drum</span>' +
+      '<span class="nfx-thread" aria-hidden="true"><i></i><b></b></span>';
     var note = document.createElement('p');
     note.className = 'nfx-note';
-    note.textContent = 'Detalii despre locații și indicații de drum găsiți mai jos, pe pergamentul verde.';
+    note.textContent = 'Indicațiile de drum vă așteaptă mai jos.';
     sticky.appendChild(storyHint); sticky.appendChild(note);
-    var hintT = 0;
+    var thread = storyHint.querySelector('.nfx-thread i'), hintT = 0;
+    // Aceeași poziție a mirilor ca în invitație (x de la -90 la 330), ca firul să țină pasul cu ei.
+    var coupleX = function (p) {
+      return p < .38 ? -90 + 236 * (p / .38) : p < .55 ? 146 : p < .92 ? 146 + 184 * ((p - .55) / .37) : 330;
+    };
+    var syncHint = function () {
+      hintT = 0;
+      var r = story.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+      thread.style.transform = 'scaleY(' + ((coupleX(p) + 90) / 420).toFixed(3) + ')';
+      storyHint.classList.toggle('nfx-moved', p > 0.01);   // după prima derulare capătul nu mai pulsează
+      storyHint.classList.toggle('nfx-done', p > 0.97);    // mirii au ajuns: firul plin și textul se sting
+    };
     window.addEventListener('scroll', function () {
-      if (hintT) return;
-      hintT = requestAnimationFrame(function () {
-        hintT = 0;
-        var r = story.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - window.innerHeight);
-        storyHint.classList.toggle('nfx-done', p > 0.97);   // mirii au ajuns: îndemnul dispare
-      });
+      if (!hintT) hintT = requestAnimationFrame(syncHint);
     }, { passive: true });
+    syncHint();
   }
   // „Indicații”: contur auriu care sclipește + mesaj că se deschide Google Maps
   Array.prototype.forEach.call(document.querySelectorAll('a[href*="google.com/maps"]'), function (a) {
