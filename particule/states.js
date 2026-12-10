@@ -13,7 +13,7 @@
 (function (NP) {
   'use strict';
 
-  var HOLD = 1500;          // cât stau verighetele întregi înainte să se desfacă
+  var HOLD = 600;            // cât stau verighetele întregi înainte să se desfacă
   var SPARKLE_EVERY = 5000; // sclipirea de pe ultima pagină
 
   var S = {
@@ -50,15 +50,15 @@
         // pe ultima pagină: verighetele mari, deasupra macilor
         this.shape = st === S.ARROW_FORMING ? 'arrow' : (this.bigNext ? 'ringBig' : 'ring');
         e.snap(this.shape === 'arrow' ? 'appearArrow' : this.shape === 'ringBig' ? 'appearRingBig' : 'appearRing', 0);
-        e.morphTo(this.shape, now, 1300, { alpha: 1, order: 0, mix: 1, drift: 7, ease: 0 });
+        e.morphTo(this.shape, now, this.shape === 'ringBig' ? 1300 : 900, { alpha: 1, order: 0, mix: 1, drift: 7, ease: 0 });
         break;
       case S.RINGS_DISSOLVING: case S.ARROW_DISSOLVING:
         e.prepare('loose');     // din pozițiile curente (după formare, exact pe desenul plin)
-        e.morphTo('loose', now, 420, { alpha: 1, order: 1, mix: 0.5, drift: 3, ease: 1 });
+        e.morphTo('loose', now, 300, { alpha: 1, order: 1, mix: 0.5, drift: 3, ease: 1 });
         break;
       case S.PARTICLE_FLOW:
         e.prepare('fall');
-        e.morphTo('fall', now, 950, { alpha: 0, order: 1, mix: 0.6, drift: 10, ease: 2 });
+        e.morphTo('fall', now, 700, { alpha: 0, order: 1, mix: 0.6, drift: 10, ease: 2 });
         break;
     }
     if (this.hooks.onState) this.hooks.onState(st);

@@ -1,16 +1,105 @@
 /* main.js — adaugă animația peste invitație, fără să modifice nimic din ea.
    - Creează singur canvasul (o fâșie fixă în partea de jos a ecranului, transparentă, fără clicuri).
    - Paginile = secțiunile invitației (#page > section); părinții + numărătoarea formează o singură pagină.
-     Pe fiecare pagină: verighetele se formează, stau 3 s, se desfac și cad, apoi apare săgeata (buton).
+     Pe fiecare pagină: verighetele se formează, stau scurt, se desfac și cad, apoi apare săgeata (buton), în ~3,4 s.
      Săgeata parcurge pagina pas cu pas dacă e mai lungă decât ecranul („Drumul nostru”: câțiva pași
      ai mirilor; pergamentul verde: bucată cu bucată) și abia apoi trece la pagina următoare.
      Pe ultima pagină verighetele, mai mari, stau deasupra macilor, cu o sclipire fină la fiecare 5 s.
    - Adaugă (fără să schimbe textele invitației): un îndemn animat și o notă pe „Drumul nostru”,
      un contur auriu care sclipește pe butonul „Indicații” și un mesaj despre Google Maps.
    - Pornește abia după ce se deschide plicul (clasa „opened” pe #page).
+   - Versiunea nouă: dacă particule/versiune.txt are alt număr decât ?v= din index.html, pagina se
+     reîncarcă o dată, cu ?v=<nou> în adresă, ca telefonul să nu folosească fișiere vechi din memorie;
+     formularul de confirmare început se păstrează.
    Parametri de test: ?debug=1 (fps, stare), ?n=… (număr de particule), ?reduce=1 (mod static). */
 (function (NP) {
   'use strict';
+
+  /* ---------- versiunea nouă după publicare ----------
+     GitHub Pages lasă telefonul să păstreze fișierele 10 minute, iar Chrome pe iPhone redeschide
+     adesea tab-ul din memorie. La deschidere și la revenirea în pagină întrebăm serverul (fără
+     memorie) ce versiune e publicată; dacă e alta, reîncărcăm o singură dată, cu adresă nouă.
+     Invitația pornește din nou de la plic. Dacă invitatul începuse formularul de confirmare,
+     ce scrisese se salvează în memoria tab-ului, se pune la loc după reîncărcare, iar după
+     deschiderea plicului pagina merge direct la formular. */
+  (function () {
+    var me = document.currentScript && document.currentScript.src || '';
+    var cur = (me.match(/[?&]v=([^&#]+)/) || [])[1];
+    var form = document.getElementById('f');
+    var FIELDS = ['nume', 'vin', 'adulti', 'copii', 'vegetarian', 'vegan', 'alte', 'msg'];
+    var SAVE = 'nfx-formular';
+
+    function el(n) { return form && form.elements[n]; }
+    function started() {
+      if (!form) return false;
+      return FIELDS.some(function (n) {
+        var e = el(n);
+        if (!e) return false;
+        if (e.length && e[0] && e[0].type === 'radio')
+          return Array.prototype.some.call(e, function (r) { return r.checked !== r.defaultChecked; });
+        if (e.tagName === 'SELECT')
+          return Array.prototype.some.call(e.options, function (o) { return o.selected !== o.defaultSelected; });
+        return e.value !== e.defaultValue;
+      });
+    }
+    function save() {
+      var d = {};
+      FIELDS.forEach(function (n) { var e = el(n); if (e) d[n] = e.value; });
+      sessionStorage.setItem(SAVE, JSON.stringify(d));
+    }
+    function restore() {
+      var raw = null;
+      try { raw = sessionStorage.getItem(SAVE); sessionStorage.removeItem(SAVE); } catch (e) { return; }
+      if (!raw || !form) return;
+      var d; try { d = JSON.parse(raw); } catch (e) { return; }
+      FIELDS.forEach(function (n) {
+        var e = el(n);
+        if (!e || d[n] == null) return;
+        if (e.length && e[0] && e[0].type === 'radio') {
+          Array.prototype.forEach.call(e, function (r) { r.checked = r.value === d[n]; });
+          e[0].dispatchEvent(new Event('change'));   // afișează sau ascunde câmpurile pentru „Da”
+        } else {
+          e.value = d[n];
+        }
+      });
+      if (el('adulti')) el('adulti').dispatchEvent(new Event('change')); // butoanele +/- ale meniurilor, după toate valorile
+      form.dispatchEvent(new Event('input'));
+      // după deschiderea plicului, direct la formular
+      var pg = document.getElementById('page'), rsvp = document.getElementById('rsvp');
+      if (!pg || !rsvp) return;
+      var mo = new MutationObserver(function () {
+        if (!pg.classList.contains('opened')) return;
+        mo.disconnect();
+        setTimeout(function () { rsvp.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400);
+      });
+      mo.observe(pg, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    function check() {
+      fetch('particule/versiune.txt?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) {
+          var v = t.trim();
+          if (!v || v === cur) return;
+          var key = 'nfx-v-' + v;
+          try {
+            if (sessionStorage.getItem(key)) return;   // o singură reîncărcare pentru fiecare versiune
+            sessionStorage.setItem(key, '1');
+            if (started()) save();
+          } catch (e) { return; }
+          var u = new URL(location.href);
+          u.searchParams.set('v', v);
+          location.replace(u.toString());               // păstrează #numele invitatului
+        })
+        .catch(function () {});
+    }
+
+    restore();
+    if (!cur || !window.fetch) return;
+    check();
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) check(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+  })();
 
   var page = document.getElementById('page');
   var sections = page ? Array.prototype.slice.call(page.querySelectorAll(':scope > section')) : [];
