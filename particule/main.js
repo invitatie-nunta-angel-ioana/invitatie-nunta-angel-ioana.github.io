@@ -303,8 +303,27 @@
     var g = engine.geo; if (!g) return;
     var mid = g.cy / g.dpr;                                       // px CSS de la marginea de sus a fâșiei
     nextBtn.style.bottom = 'calc(env(safe-area-inset-bottom, 0px) + ' + Math.round(canvas.clientHeight - mid - 48) + 'px)';
+    if (dirNote) dirNote.style.bottom = 'calc(env(safe-area-inset-bottom, 0px) + ' + Math.max(4, Math.round(canvas.clientHeight - mid - 62)) + 'px)';
   }
   function showBtn(on) { if (nextBtn.hidden === on) { nextBtn.hidden = !on; if (on) placeBtn(); } }
+
+  /* Pe „Drumul nostru”, sub săgeata aurie: un rând scurt despre indicațiile de drum de mai jos. */
+  var dirNote = document.createElement('p');
+  dirNote.className = 'nfx-dir';
+  dirNote.setAttribute('aria-live', 'polite');
+  dirNote.textContent = 'Indicațiile de drum vă așteaptă mai jos.';
+  document.body.appendChild(dirNote);
+  var storyPage = -2;
+  function showDir(arrowOn) {
+    if (storyPage === -2) {
+      var st = document.getElementById('story');
+      storyPage = -1;
+      for (var k = 0; k < pages.length; k++) if (pages[k].indexOf(st) >= 0) storyPage = k;
+    }
+    var on = !!arrowOn && storyPage >= 0 && pageNow() === storyPage;
+    if (on) placeBtn();
+    dirNote.classList.toggle('nfx-on', on);
+  }
 
   /* ---------- bara de derulare subțire (doar indică faptul că mai urmează ceva) ---------- */
   var bar = document.createElement('div'), thumb = document.createElement('div');
@@ -327,7 +346,7 @@
   }
 
   /* ---------- adăugiri pe pagini (elemente noi; textele invitației rămân neatinse) ---------- */
-  // „Drumul nostru”: un rând de îndemn, un fir auriu care se umple în ritmul mirilor și o notă scurtă
+  // „Drumul nostru”: un rând de îndemn și un fir auriu care se umple în ritmul mirilor
   var story = document.getElementById('story'), storyHint = null;
   var sticky = story && story.querySelector('.sticky');
   if (sticky) {
@@ -335,10 +354,7 @@
     storyHint.className = 'nfx-hint';
     storyHint.innerHTML = '<span>Urmați-ne pe drum</span>' +
       '<span class="nfx-thread" aria-hidden="true"><i></i><b></b></span>';
-    var note = document.createElement('p');
-    note.className = 'nfx-note';
-    note.textContent = 'Indicațiile de drum vă așteaptă mai jos.';
-    sticky.appendChild(storyHint); sticky.appendChild(note);
+    sticky.appendChild(storyHint);
     var thread = storyHint.querySelector('.nfx-thread i'), hintT = 0;
     // Aceeași poziție a mirilor ca în invitație (x de la -90 la 330), ca firul să țină pasul cu ei.
     var coupleX = function (p) {
@@ -397,6 +413,7 @@
         // verighetele mari se pregătesc din timp, într-un moment liniștit (nu la sosirea pe ultima pagină)
         (window.requestIdleCallback || function (f) { return setTimeout(f, 1200); })(function () { engine.ensureBig(); });
       }
+      showDir(st === NP.S.ARROW_FORMING || st === NP.S.ARROW_VISIBLE);
       showBtn(st === NP.S.ARROW_FORMING || st === NP.S.ARROW_VISIBLE ||
         ((st === NP.S.RINGS_FORMING || st === NP.S.RINGS_REFORMING || st === NP.S.RINGS_IDLE) && pageNow() !== LAST));
     }
@@ -441,7 +458,7 @@
       engine.resize();
       engine.offY = 0;
       if (sh === 'ringBig') { engine.big = true; engine.offY = finalOffset(); }
-      engine.drawStatic(sh); showBtn(sh === 'arrow');
+      engine.drawStatic(sh); showBtn(sh === 'arrow'); showDir(sh === 'arrow');
     }, SETTLE);
   }
   if (reduce.addEventListener) reduce.addEventListener('change', function () { sync(); scheduleStatic(); });
