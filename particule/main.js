@@ -346,14 +346,14 @@
   }
 
   /* ---------- adăugiri pe pagini (elemente noi; textele invitației rămân neatinse) ---------- */
-  // „Drumul nostru”: un rând de îndemn și un fir auriu care se umple în ritmul mirilor
+  // „Drumul nostru”: un fir auriu, fără text, care se umple în ritmul mirilor
   var story = document.getElementById('story'), storyHint = null;
   var sticky = story && story.querySelector('.sticky');
   if (sticky) {
     storyHint = document.createElement('div');
     storyHint.className = 'nfx-hint';
-    storyHint.innerHTML = '<span>Urmați-ne pe drum</span>' +
-      '<span class="nfx-thread" aria-hidden="true"><i></i><b></b></span>';
+    storyHint.setAttribute('aria-hidden', 'true');
+    storyHint.innerHTML = '<span class="nfx-thread"><i></i><b></b></span>';
     sticky.appendChild(storyHint);
     var thread = storyHint.querySelector('.nfx-thread i'), hintT = 0;
     // Aceeași poziție a mirilor ca în invitație (x de la -90 la 330), ca firul să țină pasul cu ei.
@@ -366,7 +366,7 @@
       var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
       thread.style.transform = 'scaleY(' + ((coupleX(p) + 90) / 420).toFixed(3) + ')';
       storyHint.classList.toggle('nfx-moved', p > 0.01);   // după prima derulare capătul nu mai pulsează
-      storyHint.classList.toggle('nfx-done', p > 0.97);    // mirii au ajuns: firul plin și textul se sting
+      storyHint.classList.toggle('nfx-done', p > 0.97);    // mirii au ajuns: firul plin se stinge
     };
     window.addEventListener('scroll', function () {
       if (!hintT) hintT = requestAnimationFrame(syncHint);
